@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { PanInfo, motion } from 'framer-motion';
+import { AnimatePresence, PanInfo, motion } from 'framer-motion';
 
 const TOTAL_SLIDES = 4;
 
@@ -121,6 +121,59 @@ export function OnboardingPage() {
           </button>
         </section>
       </motion.div>
+
+      {/* Swipe hint on first slide */}
+      <AnimatePresence>
+        {currentSlide === 0 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="pointer-events-none fixed bottom-[80px] left-0 right-0 flex flex-col items-center gap-2"
+          >
+            <motion.div
+              animate={{ x: [0, -12, 0] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+              className="flex items-center gap-1 text-[var(--text-secondary)]"
+            >
+              <span className="text-[13px]">Desliza</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* "Siguiente" button on slides 1-3 */}
+      <AnimatePresence>
+        {currentSlide < TOTAL_SLIDES - 1 && (
+          <motion.button
+            key="next-btn"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            type="button"
+            onClick={() => setCurrentSlide((prev) => prev + 1)}
+            className="fixed bottom-[120px] left-1/2 -translate-x-1/2 rounded-full bg-[var(--accent-gold)]/15 px-6 py-2.5 text-[13px] font-medium text-[var(--accent-gold)] active:opacity-70"
+          >
+            Siguiente →
+          </motion.button>
+        )}
+      </AnimatePresence>
+
+      {/* Skip link */}
+      {currentSlide < TOTAL_SLIDES - 1 && (
+        <button
+          type="button"
+          onClick={() => navigate('/home', { replace: true })}
+          className="ghost-button fixed top-[env(safe-area-inset-top,12px)] right-4 mt-3 text-[13px] text-[var(--text-secondary)]"
+        >
+          Saltar
+        </button>
+      )}
 
       {/* Dot indicators at bottom (32px from bottom) */}
       <div
