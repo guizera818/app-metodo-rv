@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg-primary: #FAFAF8;
+  --bg-card: #FFFFFF;
+  --text-primary: #1A1A1A;
+  --text-secondary: #6B6B6B;
+  --accent-gold: #B8860B;
+  --accent-warm: #8B4513;
+  --success: #2D5A3D;
+  --border: #E8E4E0;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0D0D0D;
+  --bg-card: #1A1A1A;
+  --text-primary: #E8E4DF;
+  --text-secondary: #8A8580;
+  --accent-gold: #D4A843;
+  --accent-warm: #C47A5A;
+  --success: #4A8C5C;
+  --border: #2A2A2A;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    margin: 0;
+    min-height: 100dvh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    transition: background-color 300ms ease, color 300ms ease;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent-gold) 20%, transparent);
+    color: var(--text-primary);
+  }
+
+  button,
+  [role="button"],
+  .interactive-card {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  button,
+  a,
+  input,
+  textarea {
+    transition: color 300ms ease, background-color 300ms ease, border-color 300ms ease, opacity 300ms ease, filter 300ms ease;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Scrollbar styling: thin, --accent-gold thumb on --bg-primary track */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-gold) var(--bg-primary);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--accent-gold);
+  border-radius: 9999px;
+}
+
+/* Primary gold CTA press & hover */
+.cta-button {
+  transition: filter 200ms ease, transform 100ms ease, background-color 300ms ease;
+  will-change: transform;
+}
+
+.cta-button:hover {
+  filter: brightness(1.1);
+}
+
+.cta-button:active {
+  transform: scale(0.97);
+}
+
+/* Text / ghost button press feedback */
+.ghost-button {
+  transition: opacity 150ms ease, color 200ms ease;
+}
+
+.ghost-button:active {
+  opacity: 0.6;
+}
+
+.interactive-card {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cta-button:active {
+    transform: none;
+  }
+}
+
+/* PDF Reader anti-download & crisp canvas styling */
+.pdf-protected-canvas canvas {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Custom seek bar thumb (16px solid --accent-gold circle) */
+.ritual-seek-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+.ritual-seek-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--accent-gold);
+  cursor: pointer;
+  border: none;
+}
+
+.ritual-seek-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--accent-gold);
+  cursor: pointer;
+  border: none;
+}
+
+/* Photo placeholder shimmer animation */
+@keyframes shimmerSlide {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.photo-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-card) 25%,
+    color-mix(in srgb, var(--border) 80%, transparent) 50%,
+    var(--bg-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmerSlide 1.5s infinite linear;
+}

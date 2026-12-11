@@ -1,0 +1,6 @@
+{
+  "name": "Ritual del Aceite Asiático",
+  "description": "Programa guiado de bienestar nocturno con aceites botánicos asiáticos. Dos noches por semana, diez minutos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
