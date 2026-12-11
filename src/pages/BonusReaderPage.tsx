@@ -10,7 +10,6 @@ const BONUS_FILENAME_MAP: Record<string, string> = {
   b2: 'bonus-02.pdf',
   b3: 'bonus-03.pdf',
   b4: 'bonus-04.pdf',
-  b5: 'bonus-05.pdf',
 };
 
 export function BonusReaderPage() {

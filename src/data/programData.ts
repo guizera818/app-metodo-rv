@@ -389,36 +389,6 @@ export const PROGRAM_BONUSES: ProgramBonus[] = [
       },
     ],
   },
-  {
-    id: 'b5',
-    title: 'Pregúntale a la Doctora Mariana',
-    icon: 'message-circle',
-    type: 'pdf',
-    locked: false,
-    description:
-      'Respuestas directas a las dudas más frecuentes sobre compatibilidad con tintes, lactancia, piel sensible y frecuencia.',
-    durationOrPages: '4 preguntas frecuentes · PDF',
-    sections: [
-      {
-        title: '¿Puedo hacer el ritual si tengo el cabello teñido o con queratina?',
-        paragraphs: [
-          'Sí. El aceite se aplica directamente en la raíz y cuero cabelludo en cantidades pequeñas (4 a 6 gotas), por lo que no arrastra el color ni altera tratamientos de medios a puntas.',
-        ],
-      },
-      {
-        title: '¿Qué hago si mi cuero cabelludo es graso?',
-        paragraphs: [
-          'Usa la mitad de gotas esenciales de romero y prioriza la jojoba en la mezcla. La jojoba ayuda a regular la producción excesiva de sebo cuando se aplica dos noches por semana y se lava suavemente a la mañana siguiente.',
-        ],
-      },
-      {
-        title: '¿Puedo usarlo durante el embarazo o lactancia?',
-        paragraphs: [
-          'Para embarazo o lactancia, prepara la mezcla únicamente con los aceites portadores (sésamo, camelia o jojoba) omitiendo aceites esenciales concentrados, y consulta siempre con tu médico tratante.',
-        ],
-      },
-    ],
-  },
 ];
 
 export const RITUAL_PHASES: RitualPhase[] = [
