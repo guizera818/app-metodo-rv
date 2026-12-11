@@ -135,8 +135,9 @@
   pointer-events: none;
   display: block;
   margin: 0 auto;
-  max-width: 100%;
+  max-width: 100% !important;
   height: auto !important;
+  width: 100% !important;
 }
 
 .pdf-protected-canvas .react-pdf__Page {

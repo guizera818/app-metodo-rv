@@ -346,7 +346,7 @@ export function PdfReader({
                     <Page
                       pageNumber={pageNum}
                       width={pageWidth}
-                      devicePixelRatio={1}
+                      devicePixelRatio={2}
                       renderTextLayer={false}
                       renderAnnotationLayer={false}
                       loading={
