@@ -135,6 +135,13 @@
   pointer-events: none;
   display: block;
   margin: 0 auto;
+  max-width: 100%;
+  height: auto !important;
+}
+
+.pdf-protected-canvas .react-pdf__Page {
+  max-width: 100%;
+  overflow: hidden;
 }
 
 /* Custom seek bar thumb (16px solid --accent-gold circle) */

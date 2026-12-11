@@ -335,8 +335,9 @@ export function PdfReader({
                     ref={(el) => {
                       if (el) pageRefs.current.set(pageNum, el);
                     }}
-                    className="pdf-protected-canvas relative mb-[6px] flex justify-center"
+                    className="pdf-protected-canvas relative mb-[6px] flex justify-center overflow-hidden"
                     style={{
+                      maxWidth: '100%',
                       filter: readerDarkMode
                         ? 'invert(0.85) hue-rotate(180deg)'
                         : 'none',
@@ -345,6 +346,7 @@ export function PdfReader({
                     <Page
                       pageNumber={pageNum}
                       width={pageWidth}
+                      devicePixelRatio={1}
                       renderTextLayer={false}
                       renderAnnotationLayer={false}
                       loading={
