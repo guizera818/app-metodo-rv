@@ -151,7 +151,7 @@ export function AudioPlayerPage() {
       </header>
 
       {/* Centered Content */}
-      <main className="flex flex-1 flex-col items-center overflow-y-auto px-4 pt-[72px] pb-10">
+      <main className="flex flex-1 flex-col items-center justify-center px-4 pt-[52px] pb-10">
         {hasError ? (
           <p className="max-w-xs text-center text-[15px] text-[var(--text-secondary)]">
             Audio no disponible en este momento.
