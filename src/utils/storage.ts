@@ -14,6 +14,7 @@ const KEYS = {
   COMPLETED_NIGHTS: 'completedNights',
   READ_MODULES: 'readModules',
   READ_BONUSES: 'readBonuses',
+  READ_PROTOCOLO: 'readProtocolo',
   COMPLETED_MODULES: 'completedModules',
   COMPLETED_BONUSES: 'completedBonuses',
   RITUAL_HISTORY: 'ritualHistory',
@@ -179,6 +180,26 @@ export function markBonusRead(bonusId: string): string[] {
   if (current.includes(bonusId)) return current;
   const next = [...current, bonusId];
   localStorage.setItem(KEYS.READ_BONUSES, JSON.stringify(next));
+  return next;
+}
+
+// Read Protocolo Avanzado tracking
+export function getReadProtocolos(): string[] {
+  try {
+    const raw = localStorage.getItem(KEYS.READ_PROTOCOLO);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.map((item) => String(item)) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function markProtocoloRead(cardId: string): string[] {
+  const current = getReadProtocolos();
+  if (current.includes(cardId)) return current;
+  const next = [...current, cardId];
+  localStorage.setItem(KEYS.READ_PROTOCOLO, JSON.stringify(next));
   return next;
 }
 

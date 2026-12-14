@@ -19,6 +19,7 @@ import {
   PROGRAM_BONUSES,
   PROGRAM_MODULES,
 } from '../data/programData';
+import { PROTOCOLO_CARDS } from '../data/protocoloData';
 import {
   advanceDailyBachanQuote,
   getDailyBachanQuote,
@@ -30,9 +31,11 @@ import {
   getDisplayNightNumber,
   getReadBonuses,
   getReadModules,
+  getReadProtocolos,
   getUserEmail,
   markBonusRead,
   markModuleRead,
+  markProtocoloRead,
 } from '../utils/storage';
 
 function renderBonusIcon(name: BonusIconName) {
@@ -63,6 +66,9 @@ export function HomePage() {
   );
   const [readBonuses, setReadBonuses] = useState<string[]>(() =>
     getReadBonuses()
+  );
+  const [readProtocolos, setReadProtocolos] = useState<string[]>(() =>
+    getReadProtocolos()
   );
   const [isTimerSheetOpen, setIsTimerSheetOpen] = useState(false);
 
@@ -102,6 +108,12 @@ export function HomePage() {
     const next = markBonusRead(bonusId);
     setReadBonuses(next);
     navigate(`/bonus/${bonusId}`);
+  };
+
+  const handleOpenProtocolo = (cardId: string) => {
+    const next = markProtocoloRead(cardId);
+    setReadProtocolos(next);
+    navigate(`/protocolo/${cardId}`);
   };
 
   // Pull-to-refresh & overscroll handling at top of viewport
@@ -510,7 +522,88 @@ export function HomePage() {
           })}
         </section>
 
-        {/* Section G — Footer spacer (32px) */}
+        {/* Section G — Protocolo Avanzado */}
+        <div className="mt-[40px] mb-[16px] flex items-center gap-3" aria-hidden="true">
+          <div className="h-px flex-1 bg-[#D4A843]/40" />
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="#D4A843">
+            <rect x="6" y="0" width="8.49" height="8.49" rx="1" transform="rotate(45 6 0)" />
+          </svg>
+          <div className="h-px flex-1 bg-[#D4A843]/40" />
+        </div>
+        <p className="mb-[20px] text-center text-[10px] font-semibold uppercase tracking-[2px] text-[#8A8580]">
+          Contenido Avanzado
+        </p>
+
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.4, ease: 'easeOut', delay: 0.4 }}
+          className="rounded-[12px] bg-[#0D0D0D] px-[20px] py-[24px]"
+        >
+          <h2 className="text-[22px] font-bold text-white">Protocolo Avanzado</h2>
+          <p className="mt-1 text-[14px] italic text-[#8A8580]">
+            El paso extra que acelera tus resultados
+          </p>
+          <div className="mt-3 h-[2px] w-[40px] bg-[#D4A843]" />
+        </motion.div>
+
+        <section aria-label="Protocolo Avanzado" className="mt-[12px] space-y-[8px]">
+          {PROTOCOLO_CARDS.map((card, index) => {
+            const isRead = readProtocolos.includes(card.id);
+            return (
+              <motion.button
+                key={card.id}
+                type="button"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        opacity: { duration: 0.4, ease: 'easeOut', delay: 0.45 + index * 0.05 },
+                        y: { duration: 0.4, ease: 'easeOut', delay: 0.45 + index * 0.05 },
+                        scale: { duration: 0.1, ease: 'easeOut' },
+                      }
+                }
+                onClick={() => handleOpenProtocolo(card.id)}
+                className="flex min-h-[44px] w-full items-center rounded-[10px] border border-[#E8E0D8] bg-white p-[16px_20px] text-left dark:border-[var(--border)] dark:bg-[var(--bg-card)]"
+                style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.06)' }}
+              >
+                <span className="mr-[12px] text-[24px]" aria-hidden="true">{card.emoji}</span>
+                <span className="flex-1 text-[15px] font-semibold text-[#0D0D0D] dark:text-[var(--text-primary)]">
+                  {card.title}
+                </span>
+                {isRead ? (
+                  <span style={{ opacity: 0.7 }}>
+                    <CheckIcon size={16} color="var(--success)" />
+                  </span>
+                ) : (
+                  <svg
+                    width="12" height="12" viewBox="0 0 24 24" fill="none"
+                    stroke="#8A8580" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                )}
+              </motion.button>
+            );
+          })}
+        </section>
+
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.4, delay: 0.7 }}
+          className="mt-[16px] rounded-[10px] bg-[#F5EDE0] px-[20px] py-[20px] text-center dark:bg-[#1a1708]"
+        >
+          <p className="text-[13px] italic leading-[1.6] text-[#8A8580]">
+            Este protocolo es parte de las investigaciones originales de la Doctora Mariana Tanaka en su clínica de Tokio. Fue creado para complementar El Ritual del Aceite Asiático y acelerar tus resultados.
+          </p>
+        </motion.div>
+
+        {/* Section H — Footer spacer (32px) */}
         <div className="h-[32px]" aria-hidden="true" />
       </main>
 

@@ -52,6 +52,9 @@ const AboutPage = lazy(() =>
 const TimerPage = lazy(() =>
   import('./pages/TimerPage').then((m) => ({ default: m.TimerPage }))
 );
+const ProtocoloReaderPage = lazy(() =>
+  import('./pages/ProtocoloReaderPage').then((m) => ({ default: m.ProtocoloReaderPage }))
+);
 
 function RouteLoadingFallback() {
   return (
@@ -77,6 +80,7 @@ function isDetailRoute(pathname: string): boolean {
   return (
     pathname.startsWith('/module/') ||
     pathname.startsWith('/bonus/') ||
+    pathname.startsWith('/protocolo/') ||
     pathname === '/timer' ||
     pathname === '/settings/about'
   );
@@ -235,6 +239,14 @@ function AnimatedRoutes() {
                 element={
                   <ProtectedRoute>
                     <AboutPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/protocolo/:id"
+                element={
+                  <ProtectedRoute>
+                    <ProtocoloReaderPage />
                   </ProtectedRoute>
                 }
               />
